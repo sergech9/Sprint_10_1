@@ -1,4 +1,5 @@
 import allure
+import pytest
 import re
 from data.test_data import RouteData
 from locators.home_page_locators import HomePageLocators
@@ -63,6 +64,14 @@ class TaxiOrderPage(BasePage):
         )
         self.click(locator)
 
+    @allure.step("Выбрать тариф 'Рабочий'")
+    def select_worker_tariff(self):
+        self.select_tariff("Рабочий")
+
+    @allure.step("Нажать кнопку 'Заказать'")
+    def submit_order(self):
+        self.click(TaxiOrderPageLocators.ORDER_BUTTON)
+
     @allure.step("Включить чекбокс 'Столик для ноутбука'")
     def set_laptop_requirement(self):
         self.click(TaxiOrderPageLocators.REQUIREMENTS_BLOCK)
@@ -80,3 +89,29 @@ class TaxiOrderPage(BasePage):
 
     def is_order_window_closed(self, timeout=10):
         return self.wait_for_invisible(TaxiOrderPageLocators.ORDER_WINDOW_CONTAINER, timeout)
+
+    @allure.step("Проверка кнопки отмены")
+    @pytest.mark.xfail(reason="Кнопка отмены не работает")
+    def check_cancel_button(self):
+        self.click(TaxiOrderPageLocators.CANCEL_BUTTON)
+        assert self.is_order_window_closed()
+
+    @allure.step("Проверить видимость окна поиска")
+    def is_search_window_visible(self):
+        return self.is_visible(TaxiOrderPageLocators.SEARCH_WINDOW_HEADER)
+
+    @allure.step("Проверить видимость таймера")
+    def is_timer_visible(self):
+        return self.is_visible(TaxiOrderPageLocators.TIMER)
+
+    @allure.step("Проверить видимость заголовка 'Заказ завершён'")
+    def is_order_completed_visible(self):
+        return self.is_visible(TaxiOrderPageLocators.ORDER_COMPLETED_HEADER)
+
+    @allure.step("Проверить видимость информации о водителе")
+    def is_driver_info_visible(self):
+        return self.is_visible(TaxiOrderPageLocators.DRIVER_INFO_BLOCK)
+
+    @allure.step("Открыть детали заказа")
+    def open_details(self):
+        self.js_click(TaxiOrderPageLocators.DETAILS_BUTTON)

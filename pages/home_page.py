@@ -28,6 +28,26 @@ class HomePage(BasePage):
         }
         self.click(tabs[tab_name])
 
+    @allure.step("Выбрать таб 'Оптимальный'")
+    def select_optimal_tab(self):
+        self.select_route_tab("Оптимальный")
+
+    @allure.step("Выбрать таб 'Быстрый'")
+    def select_fast_tab(self):
+        self.select_route_tab("Быстрый")
+
+    @allure.step("Выбрать таб 'Свой'")
+    def select_custom_tab(self):
+        self.select_route_tab("Свой")
+
+    @allure.step("Выбрать тип передвижения 'Драйв'")
+    def select_drive_type(self):
+        self.select_movement_type("Драйв")
+
+    @allure.step("Выбрать тип передвижения 'Авто'")
+    def select_auto_type(self):
+        self.select_movement_type("Авто")
+
     @allure.step("Получить название активного таба маршрута")
     def get_active_route_tab_name(self):
         return self.get_text(HomePageLocators.ACTIVE_TAB)
